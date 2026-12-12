@@ -16,12 +16,13 @@ ENTRY = (
     "silk cream, fold in 200g hot spaghetti."
 )
 
-MAX_CHARS = 160
+MAX_CHARS = 160  # hard gate from the bounty rules
+MIN_CHARS = 1
 
 
 def main() -> None:
-    if not 1 <= len(ENTRY) <= MAX_CHARS:
-        raise ValueError(f"entry must be 1-{MAX_CHARS} characters")
+    if not MIN_CHARS <= len(ENTRY) <= MAX_CHARS:
+        raise ValueError(f"entry must be {MIN_CHARS}-{MAX_CHARS} characters")
     if not ENTRY.strip():
         raise ValueError("entry must not be only white space")
     out_dir = os.environ.get("MAKEFUN_OUTPUT_DIR", "/output")
